@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Snooker club manager</title>
+<meta name="claude:search" content="A snooker and pool club management app. Staff start and stop a timer on each table, the bill is worked out from the hourly rate, and payment is taken as cash, UPI or udhaar. It also has a table availability dashboard, a customer list with dues, and table bookings. Clean white screens, with tables in play shown as solid blue cards. Also known as table billing software or club POS.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+<script>
+/* Theme: Auto is white from 7 am to 7 pm and dark at night. The header switch can fix it to White or Dark on this device. */
+{
+const KEY='snooker-club-theme',DAY=7,NIGHT=19,root=document.documentElement;
+const mode=()=>{try{const m=localStorage.getItem(KEY);return m==='light'||m==='dark'?m:'auto'}catch{return 'auto'}};
+const auto=()=>{const h=new Date().getHours();return h>=DAY&&h<NIGHT?'light':'dark'};
+const LABEL={auto:'◐ Auto',light:'☀\uFE0E White',dark:'☾ Dark'};
+const paint=()=>{const m=mode(),t=m==='auto'?auto():m;if(root.dataset.theme!==t)root.dataset.theme=t;const b=document.getElementById('theme');if(b&&b.textContent!==LABEL[m]){b.textContent=LABEL[m];b.setAttribute('aria-label','Theme: '+LABEL[m].slice(LABEL[m].indexOf(' ')+1)+'. Tap to change')}};
+/* from Auto the first tap always changes the colours, the second changes them back, the third returns to Auto */
+const next=()=>{const m=mode(),o=auto()==='light'?'dark':'light',n=m==='auto'?o:m===o?auto():'auto';try{localStorage.setItem(KEY,n)}catch{}paint();return n};
+paint();document.addEventListener('DOMContentLoaded',paint);addEventListener('storage',paint);setInterval(paint,5000);
+window.nextTheme=next;
+}
+</script>
+<style>
+:root{color-scheme:only light;--bg:light-dark(#fff,#0c1122);--ink:light-dark(#0e1530,#eef1fb);--soft:light-dark(#59617a,#a4adc8);--line:light-dark(#dfe3ee,#2a3352);--panel:light-dark(#f3f5fb,#171f38);--blue:#1f4bdc;--bt:light-dark(#1f4bdc,#9fb6ff);--redt:light-dark(#c01f33,#ff929c);--yel:#ffc93c}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,p{margin:0}h2{font-size:22px;line-height:1.2}h3{font-size:17px}
+button,input,select{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button:disabled{opacity:.5}:focus-visible{outline:3px solid var(--bt);outline-offset:2px}
+input,select{width:100%;min-height:46px;padding:8px 12px;border:1px solid var(--soft);border-radius:8px;background:var(--bg)}
+label{display:block;font-weight:600;font-size:15px}label input,label select{margin-top:4px;font-weight:400;font-size:16px}
+.soft{color:var(--soft)}.num{font-variant-numeric:tabular-nums}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.empty{padding:22px;background:var(--panel);border-radius:10px;color:var(--soft)}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{border-bottom:1px solid var(--line)}
+.in{max-width:1240px;margin:auto;padding-inline:16px}
+header .in{display:flex;align-items:center;gap:16px;min-height:64px}
+header h1{font-size:24px;font-weight:800;line-height:1.1;flex:1;overflow-wrap:anywhere}
+
+nav{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:5;padding-bottom:env(safe-area-inset-bottom,0)}
+nav a{color:var(--soft);text-decoration:none;font-weight:600;font-size:14px;text-align:center;padding:18px 2px}
+nav a[aria-current]{color:var(--bt);box-shadow:inset 0 3px var(--bt)}
+main{padding-block:24px 40px}main section{display:grid;gap:26px}
+#note{background:var(--yel);color:#0e1530;font-size:15px}#note .in{padding-block:8px}
+@media(min-width:800px){body{padding-bottom:0}nav{position:static;display:flex;justify-content:center;border-width:0 0 1px}nav a[aria-current]{box-shadow:inset 0 -3px var(--bt)}nav a{padding:14px 26px;font-size:16px}}
+</style>
+<header><div class="in"><h1 id="club">Snooker club</h1><div class="row" style="flex-wrap:nowrap;gap:8px"><button id="theme" style="white-space:nowrap;padding-inline:12px"></button><button id="set" data-d="settings">Settings</button></div></div></header>
+<nav aria-label="Screens"><a href="#dashboard">Dashboard</a><a href="#console">Tables</a><a href="#customers">Customers</a><a href="#bookings">Bookings</a></nav>
+<div id="note" hidden><div class="in"></div></div>
+<style>
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;background:var(--blue);color:#fff;border-radius:18px;padding:22px}.kp b{font-weight:800;display:block;font-size:clamp(28px,7vw,44px);line-height:1.1}
+@media(min-width:800px){.kp{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.av{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px 12px;align-items:center;margin-top:12px}
+.av small{display:block;font-size:13px;font-weight:600}.av .busy{color:var(--bt)}
+.tl{position:relative;height:46px;border-radius:10px;overflow:hidden;background:var(--panel)}
+.tl i{position:absolute;inset-block:0;border-left:1px solid var(--line)}
+.tl span{position:absolute;inset-block:5px;border-radius:7px;padding:7px 6px;font-size:13px;font-weight:600;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--yel);color:#0e1530}
+.tl span.on{background:var(--blue);color:#fff}
+.hr{position:relative;height:20px;font-size:13px;color:var(--soft)}.hr span{position:absolute}
+.li{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.li>div:first-child{flex:1;overflow-wrap:anywhere}.li small{display:block;color:var(--soft);font-size:14px}
+button.li{width:100%;border-width:1px 0 0;border-radius:0;font-weight:400;text-align:left;background:none}
+.two{display:grid;gap:26px 48px}@media(min-width:900px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.due{color:var(--redt);font-weight:700}
+.tbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:20px}
+.tb{border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;--b:var(--bt)}.tb.on{background:var(--blue);border-color:var(--blue);color:#fff;--b:var(--yel)}
+.bz{flex:1;min-height:158px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+
+
+.bz .big{font-size:46px;font-weight:800;line-height:1.05}.bz p{font-size:15px}.bz .amt{font-size:24px;font-weight:700}
+.st{display:inline-flex;gap:7px;align-items:center;font-size:14px;font-weight:600}.st::before{content:"";width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 2px,var(--c) 3px)}
+.acts{display:flex;gap:8px;margin-top:16px}.acts button{flex:1;padding-inline:6px}
+.on .acts button{background:transparent;color:#fff;border-color:#ffffff80}.on .acts .go{background:#fff;color:#1f4bdc;border-color:#fff}
+.on :focus-visible{outline-color:var(--yel)}.bk{color:var(--b);font-weight:600}
+</style>
+<main class="in">
+<p id="load" class="empty">Opening your club…</p>
+<section id="setup" hidden><div class="empty"><h2 style="color:var(--ink)">Set up your tables</h2><p style="margin:8px 0 16px">Add your own tables and hourly rates, or fill the app with sample data to see it working.</p><div class="row"><button class="go" data-d="settings">Add my tables</button><button id="sample">Try sample data</button></div></div></section>
+<section id="v-dashboard" hidden><div class="kp num" id="kp"></div><div><h2>Table availability</h2><div id="av"></div></div><div class="two"><div><h2>Next bookings</h2><div id="nx"></div></div><div><h2>Today's bills</h2><div id="tbills"></div></div></div></section>
+<section id="v-console" hidden><div class="row sp"><h2>Tables</h2><span class="soft" id="cnt"></span></div><div class="tbs" id="tbs"></div></section>
+<section id="v-customers" hidden><div class="row sp"><h2>Customers</h2><button class="go" data-d="customer">Add customer</button></div><label>Search by name or phone<input id="q" type="search" autocomplete="off"></label><div id="cl"></div></section>
+<section id="v-bookings" hidden><div class="row sp"><h2>Bookings</h2><button class="go" data-d="booking">New booking</button></div><div id="bl"></div></section>
+<p id="smp" class="soft" style="margin-top:28px;font-size:14px" hidden>Includes sample data. Clear it from Settings before real use.</p>
+</main>
+<style>
+dialog{border:0;border-radius:18px;padding:0;width:min(480px,calc(100vw - 24px));max-height:88dvh;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0c1122b3}
+dialog form{padding:20px;display:grid;gap:16px}dialog .pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}dialog .pay button{padding-inline:4px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tot{font-size:46px;font-weight:700;line-height:1}
+#bkd{background:var(--yel);color:#0e1530;font-weight:600;padding:10px 14px;border-radius:10px}
+#err{color:var(--redt);font-weight:600}#err:empty{display:none}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;z-index:9;width:max-content;max-width:90vw}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:8px;margin-top:8px}.tr button{padding:0}
+</style>
+<dialog id="dlg"><form id="f" novalidate></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const COL=['tables','customers','bookings','bills','payments','club'],S={};COL.forEach(c=>S[c]=[]);
+const MIN=6e4,HR=36e5,VIEWS=['dashboard','console','customers','bookings'];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const rs=n=>'₹'+Math.round(n||0).toLocaleString('en-IN');
+const tm=t=>new Date(t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+const day=t=>new Date(t).toDateString(),isT=t=>day(t)===day(Date.now());
+const dl=t=>isT(t)?'Today':day(t)===day(Date.now()+864e5)?'Tomorrow':new Date(t).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+const loc=t=>{const d=new Date(t);return new Date(t-d.getTimezoneOffset()*MIN).toISOString().slice(0,16)};
+const club=()=>({name:'Snooker club',block:1,min:0,...S.club[0]});
+const tabs=()=>[...S.tables].sort((a,b)=>a.order-b.order);
+const T=i=>S.tables.find(x=>x.id===i),C=i=>S.customers.find(x=>x.id===i);
+const played=(s,now=Date.now())=>{const end=s.stop||now;return Math.max(0,end-s.start-(s.paused||0)-(s.pausedAt?end-s.pausedAt:0))};
+const cost=(s,now)=>{const m=Math.floor(played(s,now)/MIN);return Math.round(Math.max(s.min||0,Math.ceil(m/s.block)*s.block)*s.rate/60)};
+const clock=ms=>{const x=Math.floor(ms/1000),p=n=>String(n).padStart(2,'0');return Math.floor(x/3600)+':'+p(Math.floor(x/60)%60)+':'+p(x%60)};
+const dur=ms=>{const m=Math.floor(ms/MIN),h=Math.floor(m/60);return (h?h+' h ':'')+(m%60||!h?m%60+' min':'')};
+const due=i=>S.bills.filter(b=>b.customerId===i&&b.method==='udhaar').reduce((a,b)=>a+b.amount,0)-S.payments.filter(p=>p.customerId===i).reduce((a,p)=>a+p.amount,0);
+const real=b=>b.method!=='void'&&b.method!=='cancelled';
+const ML={cash:'Cash',upi:'UPI',udhaar:'Udhaar',void:'Void',cancelled:'Cancelled'};
+const nextB=t=>S.bookings.filter(b=>b.tableId===t&&b.status==='booked'&&b.start+b.mins*MIN>Date.now()).sort((a,b)=>a.start-b.start)[0];
+const wa=(ph,t)=>{const p=String(ph||'').replace(/\D/g,'').slice(-10);return p.length===10?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/91${p}?text=${encodeURIComponent(t)}">WhatsApp</a>`:''};
+
+let db=null,ready=false,tt;
+const KEY='snooker-club';
+const say=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3200)};
+let raw=null;
+const save=()=>{const r=JSON.stringify(S);localStorage.setItem(KEY,r);raw=r};
+/* load what another open tab has saved; true if anything was new */
+const sync=()=>{if(db)return false;const r=localStorage.getItem(KEY);if(!r||r===raw)return false;let x;try{x=JSON.parse(r)}catch{return false}raw=r;COL.forEach(c=>S[c]=x[c]||[]);return true};
+addEventListener('storage',()=>{if(sync())draw()});
+async function put(c,o){const {id,...d}=o;if(db)await db.doc(c+'/'+id).set(d);else{sync();const i=S[c].findIndex(x=>x.id===id);i<0?S[c].push(o):S[c][i]=o;save();draw()}}
+async function del(c,id){if(db)await db.doc(c+'/'+id).delete();else{sync();S[c]=S[c].filter(x=>x.id!==id);save();draw()}}
+
+const view=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:'dashboard'};
+const bookRow=b=>`<div class="li"><div><b>${e(b.name)}</b><small>${dl(b.start)}, ${tm(b.start)} to ${tm(b.start+b.mins*MIN)} · ${e(T(b.tableId)?.name||'Removed table')}</small></div><button data-d="booking" data-id="${e(b.id)}">Open</button></div>`;
+const billRow=b=>`<button class="li" data-d="bill" data-id="${e(b.id)}"><div><b>${e(b.name)}</b><small>${e(b.table)} · in ${tm(b.start)}, out ${tm(b.end)}</small></div><div class="num" style="text-align:right"><b>${rs(b.amount)}</b><small>${ML[b.method]}</small></div></button>`;
+const none=t=>`<p class="empty" style="margin-top:12px">${t}</p>`;
+
+function draw(){
+  if(!ready)return;
+  const v=view(),has=S.tables.length>0,now=Date.now();
+  $('load').hidden=true;$('club').textContent=club().name;$('setup').hidden=has;
+  VIEWS.forEach(x=>$('v-'+x).hidden=!has||x!==v);
+  document.querySelectorAll('nav a').forEach(a=>a.hash.slice(1)===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('smp').hidden=!COL.some(c=>S[c].some(x=>x.sample));
+  if(!has)return;
+  const ts=tabs(),free=ts.filter(t=>!t.session).length;
+  if(v==='dashboard'){
+    const got=S.bills.filter(b=>isT(b.end)&&(b.method==='cash'||b.method==='upi')).reduce((a,b)=>a+b.amount,0)+S.payments.filter(p=>isT(p.at)).reduce((a,p)=>a+p.amount,0);
+    const owed=S.customers.reduce((a,c)=>a+Math.max(0,due(c.id)),0);
+    $('kp').innerHTML=[[free+' of '+ts.length,'tables free now'],[rs(got),'collected today'],['<span id="run"></span>','running on tables'],[rs(owed),'udhaar to collect']].map(k=>`<div><b>${k[0]}</b>${k[1]}</div>`).join('');
+    const a=new Date();a.setMinutes(0,0,0);const st=+a,W=8*HR,pc=x=>Math.min(100,Math.max(0,(x-st)/W*100));
+    const seg=(x,y,n,c)=>pc(y)>pc(x)?`<span class="${c}" style="left:${pc(x)}%;width:${pc(y)-pc(x)}%" title="${e(n)}">${e(n)}</span>`:'';
+    $('av').innerHTML='<p class="soft">Blue is playing now, yellow is booked, empty is free.</p><div class="av"><div></div><div class="hr">'+[0,2,4,6].map(h=>`<span style="left:${h*12.5}%">${new Date(st+h*HR).toLocaleTimeString('en-IN',{hour:'numeric'})}</span>`).join('')+'</div>'+ts.map(t=>{const s=t.session;return `<div><b>${e(t.name)}</b><small class="${s?'busy':'soft'}">${s?(s.stop?'To pay':'In use'):'Free'}</small></div><div class="tl">${[1,2,3,4,5,6,7].map(h=>`<i style="left:${h*12.5}%"></i>`).join('')}${S.bookings.filter(b=>b.tableId===t.id&&b.status==='booked').map(b=>seg(b.start,b.start+b.mins*MIN,b.name,'')).join('')}${s?seg(s.start,Math.max(now+10*MIN,s.plan?s.start+s.plan*MIN:0),s.name,'on'):''}</div>`}).join('')+'</div>';
+    const nx=S.bookings.filter(b=>b.status==='booked'&&b.start+b.mins*MIN>now).sort((x,y)=>x.start-y.start).slice(0,5);
+    $('nx').innerHTML=nx.map(bookRow).join('')||none('No bookings coming up.');
+    $('tbills').innerHTML=S.bills.filter(b=>isT(b.end)).sort((x,y)=>y.end-x.end).map(billRow).join('')||none('No bills yet today.');
+  }
+  if(v==='console'){
+    $('cnt').textContent=free+' free, '+(ts.length-free)+' in use';
+    $('tbs').innerHTML=ts.map(t=>{const s=t.session,n=nextB(t.id),i=`data-id="${e(t.id)}"`,bk=n?`<p class="bk">Booked ${dl(n.start).toLowerCase()} ${tm(n.start)}, ${e(n.name)}</p>`:'';
+      if(!s)return `<article class="tb"><div class="bz"><div class="row sp"><h3>${e(t.name)}</h3><span class="st" style="--c:#19a35b">Free</span></div><div><div class="big">${rs(t.rate)}</div><p>per hour</p></div>${bk}</div><div class="acts"><button class="go" data-d="start" ${i}>Start</button></div></article>`;
+      const st=s.stop?['Stopped','#fff']:s.pausedAt?['Paused',"#ffd23f"]:['Playing','#ff4d5e'];
+      return `<article class="tb on"><div class="bz"><div class="row sp"><h3>${e(t.name)}</h3><span class="st" style="--c:${st[1]}">${st[0]}</span></div><div><div class="big num" data-clock="${e(t.id)}"></div><p>${e(s.name)} · in ${tm(s.start)}${s.stop?', out '+tm(s.stop):''}</p></div><div class="row sp"><span class="amt num" data-amt="${e(t.id)}"></span><span class="bk" data-up="${e(t.id)}"></span></div>${bk}</div><div class="acts">${s.stop?`<button class="go" data-d="settle" ${i}>Take payment</button><button data-a="resume" ${i}>Resume</button>`:`<button class="go" data-a="stop" ${i}>Stop</button><button data-a="pause" ${i}>${s.pausedAt?'Continue':'Pause'}</button><button data-d="more" ${i}>More</button>`}</div></article>`}).join('');
+  }
+  if(v==='customers')drawC();
+  if(v==='bookings'){
+    const up=S.bookings.filter(b=>b.status==='booked'&&b.start+b.mins*MIN>now).sort((x,y)=>x.start-y.start),old=S.bookings.filter(b=>!up.includes(b)).sort((x,y)=>y.start-x.start).slice(0,20);
+    let d='';$('bl').innerHTML=(up.map(b=>{const k=dl(b.start),h=k!==d?`<h3 style="margin:18px 0 8px">${k}</h3>`:'';d=k;return h+bookRow(b)}).join('')||none('No bookings coming up. Tap New booking to add one.'))+(old.length?'<h3 style="margin:32px 0 8px">Past and cancelled</h3>'+old.map(b=>`<div class="li"><div>${e(b.name)}<small>${dl(b.start)}, ${tm(b.start)} · ${e(T(b.tableId)?.name||'Removed table')}</small></div><span class="soft">${b.status==='played'?'Played':b.status==='cancelled'?'Cancelled':'Did not come'}</span></div>`).join(''):'');
+  }
+  tick();
+}
+function drawC(){
+  const q=$('q').value.trim().toLowerCase(),l=S.customers.filter(c=>(c.name+' '+(c.phone||'')).toLowerCase().includes(q)).map(c=>({c,d:due(c.id),n:S.bills.filter(b=>b.customerId===c.id&&real(b)).length})).sort((a,b)=>b.d-a.d||a.c.name.localeCompare(b.c.name));
+  $('cl').innerHTML=l.map(({c,d,n})=>`<button class="li" data-d="person" data-id="${e(c.id)}"><div><b>${e(c.name)}</b><small>${e(c.phone||'No phone')} · ${n} visit${n===1?'':'s'}</small></div>${d>0?`<span class="due num">${rs(d)} due</span>`:'<span class="soft">No dues</span>'}</button>`).join('')||none(q?'No customer matches that search.':'No customers yet. They are added when you start a table with a name.');
+}
+function tick(){
+  let run=0;for(const t of S.tables)if(t.session)run+=cost(t.session);
+  if($('run'))$('run').textContent=rs(run);
+  document.querySelectorAll('[data-clock]').forEach(x=>{const s=T(x.dataset.clock)?.session;if(s)x.textContent=clock(played(s))});
+  document.querySelectorAll('[data-amt]').forEach(x=>{const s=T(x.dataset.amt)?.session;if(s)x.textContent=rs(cost(s))});
+  document.querySelectorAll('[data-up]').forEach(x=>{const s=T(x.dataset.up)?.session;if(!s?.plan||s.stop)return;const l=s.plan*MIN-played(s);x.textContent=l>0?dur(l+MIN-1)+' left':'Extra time '+dur(-l)});
+}
+
+/* dialogs */
+const cname=c=>c.name+(c.phone?' ('+c.phone+')':'');
+const custIn=(v='')=>`<label>Customer<input id="d-cust" name="cust" list="cds" autocomplete="off" placeholder="Leave empty for walk-in" value="${e(v)}"></label><datalist id="cds">${S.customers.map(c=>`<option value="${e(cname(c))}">`).join('')}</datalist>`;
+const opt=(a,v)=>a.map(([k,t])=>`<option value="${e(k)}"${String(k)===String(v)?' selected':''}>${e(t)}</option>`).join('');
+const foot=(t,x='')=>`<p id="err" role="alert"></p><div class="row sp"><button type="button" data-x>Close</button><div class="row">${x}${t?`<button class="go" value="ok">${t}</button>`:''}</div></div>`;
+const LEN=[[30,'30 min'],[60,'1 hour'],[90,'1 h 30 min'],[120,'2 hours'],[180,'3 hours'],[240,'4 hours']];
+const trow=t=>`<div class="tr" data-t="${e(t.id)}"><input aria-label="Table name" class="tn" value="${e(t.name)}"><input aria-label="Rate per hour" class="tp" type="number" inputmode="numeric" min="0" value="${e(t.rate)}"><button type="button" data-rm aria-label="Remove table">✕</button></div>`;
+/* Start form: warn if the table is booked now, in the next 3 hours, or before the chosen play time ends */
+const booked=(i,plan=0,ago=0)=>{const n=nextB(i),now=Date.now();if(!n)return '';const hit=plan&&n.start<now+(plan-ago)*MIN;
+  if(n.start<=now)return `Booked now for ${n.name}, ${tm(n.start)} to ${tm(n.start+n.mins*MIN)}. If they have come, use Start game in Bookings.`;
+  return hit||n.start<now+3*HR?`Booked for ${n.name} at ${tm(n.start)}.${hit?' This game would run into that booking.':''}`:''};
+const D={
+ start:i=>{const t=T(i);const w=booked(i);return t&&`<h2>Start ${e(t.name)}</h2><p id="bkd" role="status"${w?'':' hidden'}>${e(w)}</p>${custIn()}<label>Phone, for a new customer<input id="d-ph" name="phone" type="tel" inputmode="tel"></label><div class="g2"><label>Logged in<select id="d-ago" name="ago">${opt([[0,'Now'],[5,'5 min ago'],[10,'10 min ago'],[15,'15 min ago'],[30,'30 min ago']],0)}</select></label><label>Play for<select id="d-plan" name="plan">${opt([[0,'Open time'],...LEN],0)}</select></label></div>${foot('Start timer')}`},
+ settle:i=>{const t=T(i),s=t?.session;if(!s)return;const c=C(s.customerId);return `<h2>${e(t.name)} bill</h2><div><div class="tot num" id="tot">${rs(cost(s))}</div><p class="soft">In ${tm(s.start)}, out ${tm(s.stop)} · played ${dur(played(s))} at ${rs(s.rate)} an hour</p></div>${custIn(c?cname(c):'')}<label>Discount in ₹<input id="d-disc" name="disc" type="number" inputmode="numeric" min="0" value="0"></label><p id="err" role="alert"></p><div class="pay"><button class="go" value="cash">Cash</button><button class="go" value="upi">UPI</button><button value="udhaar">Udhaar</button></div><button type="button" data-x>Close</button>`},
+ more:i=>{const t=T(i);if(!t?.session)return;const fr=tabs().filter(x=>!x.session);return `<h2>${e(t.name)}</h2>${t.session.plan?`<div><h3>Extend time</h3><p class="soft">Booked for ${dur(t.session.plan*MIN)}. The timer keeps running even after this.</p><div class="g2" style="margin-top:8px"><button value="ext30">Add 30 min</button><button value="ext60">Add 1 hour</button></div></div>`:'<p class="soft">Open time: the timer runs until you press Stop.</p>'}${fr.length?`<label>Move this game to<select id="d-to" name="to">${opt(fr.map(x=>[x.id,x.name]))}</select></label><p class="soft">The rate stays ${rs(t.session.rate)} an hour.</p>`:'<p>No free table to move to.</p>'}${foot(fr.length?'Move game':'','<button value="cancel" data-sure="Tap again to cancel">Cancel game</button>')}`},
+ bill:i=>{const b=S.bills.find(x=>x.id===i);if(!b)return;return `<h2>Bill for ${e(b.name)}</h2><div><div class="tot num">${rs(b.amount)}</div><p class="soft">${e(b.table)}, ${dl(b.end)} · in ${tm(b.start)}, out ${tm(b.end)} · played ${dur(b.ms)}${b.discount?' · discount '+rs(b.discount):''}</p></div><label>Paid by<select id="d-m" name="m">${opt(Object.entries(ML).filter(([k])=>k!=='udhaar'||b.customerId),b.method)}</select></label>${foot('Save',wa(C(b.customerId)?.phone,`${club().name}: ${b.table}, ${tm(b.start)} to ${tm(b.end)}, total ${rs(b.amount)}. Thank you!`))}`},
+ customer:i=>{const c=C(i)||{};return `<h2>${i?'Edit':'Add'} customer</h2><label>Name<input id="d-n" name="name" value="${e(c.name)}"></label><label>Phone<input id="d-ph" name="phone" type="tel" inputmode="tel" value="${e(c.phone)}"></label>${foot('Save')}`},
+ person:i=>{const c=C(i);if(!c)return;const d=due(i),b=S.bills.filter(x=>x.customerId===i).sort((x,y)=>y.end-x.end);return `<h2>${e(c.name)}</h2><p>${e(c.phone||'No phone')} · spent ${rs(b.filter(real).reduce((a,x)=>a+x.amount,0))} in total</p>${d>0?`<p class="due">${rs(d)} udhaar due</p><div class="g2"><label>Amount received<input id="d-a" name="amt" type="number" inputmode="numeric" min="1" value="${d}"></label><label>Paid by<select id="d-m" name="m">${opt([['cash','Cash'],['upi','UPI']])}</select></label></div>`:''}<div>${b.slice(0,10).map(x=>`<div class="li"><div>${dl(x.end)}<small>${e(x.table)}, ${dur(x.ms)}</small></div><div>${rs(x.amount)} ${ML[x.method]}</div></div>`).join('')||'<p class="soft">No games yet.</p>'}</div>${foot(d>0?'Save payment':'',(d>0?wa(c.phone,`Hello ${c.name}, ${rs(d)} is pending at ${club().name}. Please pay when you visit. Thank you!`):'')+`<button type="button" data-d="customer" data-id="${e(i)}">Edit</button>`)}`},
+ booking:i=>{const b=S.bookings.find(x=>x.id===i),n=new Date();n.setMinutes(0,0,0);return `<h2>${b?'Booking':'New booking'}</h2><label>Name<input id="d-n" name="name" value="${e(b?.name)}"></label><label>Phone<input id="d-ph" name="phone" type="tel" inputmode="tel" value="${e(b?.phone)}"></label><label>Table<select id="d-t" name="table">${opt(tabs().map(t=>[t.id,t.name+', '+rs(t.rate)+'/hour']),b?.tableId)}</select></label><label>Date and time<input id="d-w" name="when" type="datetime-local" value="${loc(b?b.start:+n+HR)}"></label><label>For how long<select id="d-l" name="len">${opt(LEN,b?.mins||60)}</select></label>${foot('Save',b?'<button value="cancel">Cancel booking</button><button value="arrive">Start game</button>':'')}`},
+ settings:()=>{const c=club();return `<h2>Settings</h2><label>Club name<input id="d-n" name="name" value="${e(S.club[0]?.name)}" placeholder="Snooker club"></label><div class="g2"><label>Round the time up to<select id="d-b" name="block">${opt([[1,'Exact minutes'],[15,'Next 15 min'],[30,'Next half hour'],[60,'Next full hour']],c.block)}</select></label><label>Shortest time charged<select id="d-min" name="min">${opt([[0,'None'],[15,'15 min'],[30,'30 min'],[60,'1 hour']],c.min)}</select></label></div><div><h3>Tables and ₹ per hour</h3><div id="trs">${(S.tables.length?tabs():[{id:uid(),name:'Table 1',rate:''}]).map(trow).join('')}</div><button type="button" id="addt" style="margin-top:10px">Add table</button></div><p class="soft">New rates and billing rules apply from the next game.</p>${foot('Save',S.tables.length?'<button value="wipe" data-sure="Tap again to erase all">Clear all data</button>':'')}`}
+};
+let cur=null;
+/* which game a table form was opened for, to notice if another tab changed it */
+const game=i=>{const s=T(i)?.session;return s?s.id+'|'+s.stop:''};
+/* Enter presses the first submit button in a form, so put a hidden one first: Save if the form has it, otherwise a disabled one that does nothing */
+function open(k,id){const h=D[k](id);if(!h)return;cur={k,id,game:game(id),tables:S.tables.map(t=>t.id)};$('f').innerHTML=`<button hidden ${h.includes('value="ok"')?'value="ok"':'disabled'}></button>`+h;if(!$('dlg').open)$('dlg').showModal()}
+const close=()=>{cur=null;$('dlg').close()};
+$('dlg').addEventListener('close',()=>cur=null);
+class Stop extends Error{}
+const bad=m=>{throw new Stop(m)};
+const phone=p=>{p=(p||'').trim();if(p&&p.replace(/\D/g,'').length<10)bad('Enter a 10 digit phone number.');return p};
+async function who(txt,ph){
+  txt=(txt||'').trim();ph=phone(ph);
+  const p=ph.replace(/\D/g,'').slice(-10);let c=p&&S.customers.find(x=>(x.phone||'').replace(/\D/g,'').slice(-10)===p);
+  if(!c&&txt){c=S.customers.find(x=>cname(x)===txt);if(!c&&!p){const m=S.customers.filter(x=>x.name.toLowerCase()===txt.toLowerCase());if(m.length>1)bad('Two customers have this name. Pick one from the list.');c=m[0]}}
+  if(!c&&p&&!txt)bad('Enter a name for this phone number.');
+  if(!c&&txt){c={id:uid(),name:txt,phone:ph,at:Date.now()};await put('customers',c)}
+  return c||null}
+const strip=t=>({...t,session:null});
+async function begin(t,c,o={}){if(!t)bad('That table was removed.');if(t.session)bad(t.name+' is already in use.');const k=club();await put('tables',{...t,session:{id:uid(),start:Date.now()-(o.ago||0)*MIN,plan:o.plan||0,paused:0,pausedAt:null,stop:null,rate:t.rate,block:k.block,min:k.min,name:c?.name||'Walk-in',customerId:c?.id||null}})}
+const billOf=(t,x)=>{const s=t.session,end=s.stop||Date.now();return{id:s.id,table:t.name,tableId:t.id,start:s.start,end,ms:played(s,end),rate:s.rate,name:s.name,customerId:s.customerId,discount:0,...x}};
+const A={
+ async start(v,a,i){const c=await who(v.cust,v.phone);await begin(T(i),c,{ago:+v.ago,plan:+v.plan});say('Timer started')},
+ async settle(v,a,i){const t=T(i);if(!t?.session)bad('This bill is already settled.');const full=cost(t.session),d=+v.disc||0;if(d<0||d>full)bad('Discount must be between ₹0 and '+rs(full)+'.');const c=await who(v.cust);if(a==='udhaar'&&!c)bad('Enter the customer name to give udhaar.');
+  await put('bills',billOf(t,{amount:full-d,discount:d,method:a,name:c?.name||'Walk-in',customerId:c?.id||null}));await put('tables',strip(t));say(rs(full-d)+(a==='udhaar'?' added to udhaar':' received'))},
+ async more(v,a,i){const t=T(i);if(!t?.session)bad('This game has ended.');if(a==='cancel'){await put('bills',billOf(t,{amount:0,method:'cancelled'}));await put('tables',strip(t));return say('Game cancelled and recorded')}
+  if(a==='ext30'||a==='ext60'){const s=t.session,plan=s.plan+(a==='ext30'?30:60),n=nextB(i);await put('tables',{...t,session:{...s,plan}});return say(n&&n.start<Date.now()+plan*MIN-played(s)?'Extended, but '+n.name+' has this table at '+tm(n.start):'Extended to '+dur(plan*MIN))}
+  const to=T(v.to);if(!to||to.session)bad('That table is no longer free.');await put('tables',{...to,session:t.session});await put('tables',strip(t));say('Moved to '+to.name)},
+ async bill(v,a,i){const b=S.bills.find(b=>b.id===i);if(!b)bad('This bill was removed.');
+  /* udhaar payments belong to the customer, so moving a paid bill off udhaar would leave them paid too much */
+  if(b.method==='udhaar'&&v.m!=='udhaar'&&due(b.customerId)<b.amount)bad(b.name+' has already paid udhaar towards this bill, so it must stay as Udhaar.');
+  await put('bills',{...b,method:v.m});say('Bill saved')},
+ async customer(v,a,i){const n=v.name.trim();if(!n)bad('Enter a name.');const p=phone(v.phone),k=p.replace(/\D/g,'').slice(-10);if(k&&S.customers.some(c=>c.id!==i&&(c.phone||'').replace(/\D/g,'').slice(-10)===k))bad('Another customer has this phone number.');await put('customers',{at:Date.now(),...C(i),id:i||uid(),name:n,phone:p});say('Customer saved')},
+ async person(v,a,i){const n=+v.amt;if(!(n>0)||n>due(i))bad('Enter an amount up to '+rs(due(i))+'.');await put('payments',{id:uid(),customerId:i,amount:n,method:v.m,at:Date.now()});say(rs(n)+' received')},
+ async booking(v,a,i){const old=S.bookings.find(b=>b.id===i);if(i&&old?.status!=='booked')bad('This booking was changed in another tab.');
+  if(a==='cancel'){await put('bookings',{...old,status:'cancelled'});return say('Booking cancelled')}
+  if(a==='arrive'){const t=T(old.tableId);if(!t)bad('That table was removed.');if(t.session)bad(t.name+' is in use. Stop that game or change the table first.');await begin(t,await who(old.name,old.phone),{plan:old.mins});await put('bookings',{...old,status:'played'});location.hash='console';return say('Timer started')}
+  const n=v.name.trim(),st=+new Date(v.when),m=+v.len;if(!n)bad('Enter a name.');const p=phone(v.phone);if(!st)bad('Choose a date and time.');if(!old&&st<Date.now()-15*MIN)bad('That time has already passed.');
+  const x=S.bookings.find(b=>b.id!==i&&b.tableId===v.table&&b.status==='booked'&&b.start<st+m*MIN&&st<b.start+b.mins*MIN);if(x)bad(`${T(v.table)?.name} is booked for ${x.name}, ${tm(x.start)} to ${tm(x.start+x.mins*MIN)}.`);
+  await put('bookings',{id:i||uid(),name:n,phone:p,tableId:v.table,start:st,mins:m,status:'booked'});say('Booking saved')},
+ async settings(v,a){
+  if(a==='wipe'){for(const c of COL)for(const x of [...S[c]])await del(c,x.id);return say('All data cleared')}
+  const l=[...document.querySelectorAll('#trs .tr')].map((r,k)=>({id:r.dataset.t,name:r.querySelector('.tn').value.trim(),rate:+r.querySelector('.tp').value,order:k}));
+  if(!l.length)bad('Add at least one table.');if(l.some(t=>!t.name||!(t.rate>0)))bad('Give every table a name and a rate.');
+  const gone=S.tables.filter(t=>cur.tables.includes(t.id)&&!l.some(x=>x.id===t.id));const g=gone.find(t=>t.session);if(g)bad(g.name+' has a game running. Finish it before removing.');
+  await put('club',{id:'main',name:v.name.trim()||'Snooker club',block:+v.block,min:+v.min});
+  for(const t of l){const o=T(t.id);if(!o||o.name!==t.name||o.rate!==t.rate||o.order!==t.order)await put('tables',{session:null,...o,...t})}
+  for(const t of gone)await del('tables',t.id);say('Settings saved')}
+};
+let busy=false;
+async function act(fn){if(busy)return false;busy=true;try{if(sync())draw();await fn();return true}catch(x){const m=x instanceof Stop?x.message:'Not saved. Check your internet and try again.';if($('dlg').open&&$('err'))$('err').textContent=m;else say(m);return false}finally{busy=false}}
+$('f').addEventListener('submit',async ev=>{ev.preventDefault();const b=ev.submitter;if(b?.dataset.sure&&!b.dataset.ok){b.dataset.ok=1;b.textContent=b.dataset.sure;return}
+  const {k,id}=cur,v=Object.fromEntries(new FormData($('f')));const c=cur;if(await act(()=>{if(c.game&&game(id)&&game(id)!==c.game)bad('This game was changed in another tab. Close this and check the table.');return A[k](v,b?.value,id)}))close()});
+$('f').addEventListener('input',ev=>{if(cur?.k==='start'){const w=booked(cur.id,+$('d-plan').value,+$('d-ago').value);if($('bkd').textContent!==w)$('bkd').textContent=w;$('bkd').hidden=!w}
+  if(ev.target.id==='d-disc'){const s=T(cur.id)?.session;if(s)$('tot').textContent=rs(Math.max(0,cost(s)-(+ev.target.value||0)))}});
+document.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;const fresh=sync();if(fresh)draw();
+  if(b.dataset.d)return open(b.dataset.d,b.dataset.id);if('x' in b.dataset)return close();
+  if('rm' in b.dataset)return b.closest('.tr').remove();
+  if(b.id==='addt')return $('trs').insertAdjacentHTML('beforeend',trow({id:uid(),name:'Table '+($('trs').children.length+1),rate:$('trs').lastElementChild?.querySelector('.tp').value||''}));
+  if(b.id==='sample')return act(sample);
+  const a=b.dataset.a,t=T(b.dataset.id);if(!a)return;if(fresh)return say('Updated from another tab. Please tap again.');if(!t?.session)return;const s={...t.session},n=Date.now();
+  if(a==='pause'){if(s.pausedAt){s.paused+=n-s.pausedAt;s.pausedAt=null}else s.pausedAt=n}
+  if(a==='stop'){if(s.pausedAt){s.paused+=n-s.pausedAt;s.pausedAt=null}s.stop=n}
+  if(a==='resume'){s.paused+=n-s.stop;s.stop=null}
+  if(await act(()=>put('tables',{...t,session:s}))&&a==='stop')open('settle',t.id)});
+$('theme').addEventListener('click',()=>say({auto:'Auto: white in the day, dark at night',light:'Always white on this device',dark:'Always dark on this device'}[nextTheme()]));
+$('q').addEventListener('input',drawC);addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
+async function sample(){
+  const n=Date.now(),h=new Date();h.setMinutes(0,0,0);const o={sample:true};
+  const cs=['Rahul','Imran','Sagar','Akash'].map((name,i)=>({id:'s-c'+i,name,phone:'',at:n,...o}));for(const c of cs)await put('customers',c);
+  const ses=(i,ago,x)=>({id:uid(),start:n-ago*MIN,plan:0,paused:0,pausedAt:null,stop:null,rate:120,block:1,min:0,name:cs[i].name,customerId:cs[i].id,...x});
+  await put('club',{id:'main',name:'Snooker Club',block:1,min:0,...o});
+  const tb=[['Table 1',120,ses(0,72)],['Table 2',120,null],['Table 3',120,ses(1,38,{pausedAt:n-4*MIN})],['Table 4',120,null]];
+  for(const [i,[c,d]] of [['s-c2',60],['s-c3',90]].entries()){await put('bills',{id:'s-b'+i,table:'Table 2',tableId:'s-t1',start:n-(i+2)*100*MIN,end:n-(i+2)*100*MIN+d*MIN,ms:d*MIN,rate:120,name:cs[i+2].name,customerId:c,amount:d*2,discount:0,method:i?'udhaar':'upi',...o})}
+  await put('bookings',{id:'s-k0',name:'Sagar',phone:'',tableId:'s-t1',start:+h+2*HR,mins:60,status:'booked',...o});
+  await put('bookings',{id:'s-k1',name:'Akash',phone:'',tableId:'s-t3',start:+h+3*HR,mins:120,status:'booked',...o});
+  for(const [i,[name,rate,session]] of tb.entries())await put('tables',{id:'s-t'+i,name,rate,order:i,session,...o});
+}
+/* keep place across page updates */
+const hot=window.claude?.hot;let back=hot?.data;
+hot?.snapshot?.(()=>({d:cur,q:$('q').value,v:cur?[...$('f').querySelectorAll('[id]')].filter(x=>'value' in x&&x.tagName!=='BUTTON').map(x=>[x.id,x.value]):[],r:cur?.k==='settings'?[...document.querySelectorAll('#trs .tr')].map(r=>[r.dataset.t,r.querySelector('.tn').value,r.querySelector('.tp').value]):null}));
+function restore(){const d=back;back=null;if(!d)return;if(d.q){$('q').value=d.q;draw()}if(d.d){open(d.d.k,d.d.id);if(cur){if(d.r)$('trs').innerHTML=d.r.map(([id,name,rate])=>trow({id,name,rate})).join('');d.v?.forEach(([i,x])=>{if($(i))$(i).value=x})}}}
+const go=()=>{ready=true;draw();restore()};
+const note=t=>{$('note').hidden=!t;$('note').firstElementChild.textContent=t};
+async function boot(){
+  if(hot?.ready)hot.ready(d=>{back=d;if(ready)restore()});
+  try{db=await window.claude?.use?.('db')||null}catch{db=null}
+  if(!db){sync();
+    note('Demo version. What you enter stays on this device only.');if(!localStorage.getItem(KEY)){try{await sample()}catch{}}return go()}
+  const got=new Set(),slow=setTimeout(()=>{if(!ready)$('load').textContent='This is taking longer than usual. Check your internet connection.'},1e4);
+  COL.forEach(c=>db.collection(c).onSnapshot(s=>{S[c]=s.docs.map(d=>({...d.data(),id:d.id}));got.add(c);if(ready)draw();else if(got.size===COL.length){clearTimeout(slow);go()}},()=>{clearTimeout(slow);note('Lost the connection to saved data. Reload the page to reconnect.')}));
+}
+let mn=0;setInterval(()=>{if(!ready)return;tick();const m=Math.floor(Date.now()/MIN);if(m!==mn){mn=m;if(!document.activeElement?.closest?.('main'))draw()}},1000);
+boot();
+}
+</script></body></html>
