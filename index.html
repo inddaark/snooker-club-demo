@@ -52,8 +52,25 @@ main{padding-block:24px 40px}main section{display:grid;gap:26px}
 <nav aria-label="Screens"><a href="#dashboard">Dashboard</a><a href="#console">Tables</a><a href="#customers">Customers</a><a href="#bookings">Bookings</a><a href="#tournaments">Tournaments</a></nav>
 <div id="note" hidden><div class="in"></div></div>
 <style>
-.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;background:var(--blue);color:#fff;border-radius:18px;padding:22px}.kp b{font-weight:800;display:block;font-size:clamp(28px,7vw,44px);line-height:1.1}
-@media(min-width:800px){.kp{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* owner dashboard */
+.q-sb{background:var(--blue);color:#fff;border-radius:18px;overflow:hidden}
+.q-vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:10px;padding:22px 20px 14px}.q-vs>div:last-child{text-align:right}.q-vs b{display:block;font:800 clamp(27px,8.6vw,68px)/1 Unbounded,Figtree,sans-serif;letter-spacing:-.05em;margin-top:8px}.q-vs>div:last-child b{opacity:.72}.q-vs i{font-style:normal;font-weight:700;padding-bottom:2px}
+.q-sb>p{padding:0 20px 20px;font-size:17px}.q-sb dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:0;background:#ffffff38;border-top:1px solid #ffffff38}.q-sb dl div{background:#173bb4;padding:12px 20px;display:flex;flex-direction:column-reverse}.q-sb dt{font-size:14px}.q-sb dd{margin:0;font-weight:800;font-size:21px}
+@media(min-width:800px){.q-sb dl{grid-template-columns:repeat(6,minmax(0,1fr))}.q-vs,.q-sb>p{padding-inline:28px}}
+#q-need{margin-top:12px}.q-ok{display:flex;gap:12px;align-items:center;margin-top:12px;padding:16px;border-radius:12px;background:var(--panel)}.q-dot{flex:none;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 2.5px,var(--c) 4px)}.li .q-dot+div{flex:1}.li>.q-dot:first-child{flex:none}
+.q-room{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}@media(min-width:800px){.q-room{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}}
+.q-t{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;font-weight:400;padding:10px 10px 12px;border-radius:18px;background:var(--panel);border-color:transparent}.q-t.on{background:light-dark(#dfe7ff,#1b2c66)}.q-t svg{display:block;width:100%}.q-cl{position:relative}.q-cl b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:clamp(20px,6vw,30px);text-shadow:0 1px 5px #06123f}
+.q-cloth{fill:light-dark(#b9c6ea,#26335e)}.on .q-cloth{fill:#1f4bdc}.q-rail{fill:light-dark(#0e1530,#050817)}
+.q-bar{height:6px;border-radius:3px;background:light-dark(#b9c6ea,#33457f);margin:8px 2px 0;overflow:hidden}.q-bar i{display:block;height:100%;background:light-dark(#1f4bdc,#9fb6ff)}.q-t h3{margin:8px 2px 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.q-t p{margin:2px 2px 0;font-size:14.5px;overflow-wrap:anywhere}.q-t .q-w{font-weight:700;color:#0e1530;background:var(--yel);border-radius:6px;padding:0 7px;font-size:14px}
+.q-seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px}.q-seg button{border:0;background:none;border-radius:9px;min-height:44px}.q-seg [aria-pressed=true]{background:var(--blue);color:#fff}
+.q-ch{margin-top:28px}.q-out{min-height:48px;margin-top:4px}.q-big{font-size:32px;font-weight:800;line-height:1.15}
+.q-days{position:relative;height:180px;display:flex;margin:10px 0 26px 52px;border-bottom:1px solid var(--soft)}.q-days hr{overflow:visible;position:absolute;inset-inline:0;margin:0;border:0;border-top:1px solid var(--line)}.q-days hr::before{content:attr(data-v);position:absolute;right:calc(100% + 8px);top:-10px;font-size:13px;color:var(--soft);white-space:nowrap}
+.q-d{flex:1;height:100%;position:relative;display:flex;align-items:flex-end;justify-content:center}.q-d i{width:calc(100% - 2px);max-width:24px;border-radius:4px 4px 0 0;background:var(--qb);position:relative}.q-d:hover i{opacity:.7}.q-d span{position:absolute;top:calc(100% + 4px);font-size:13px;color:var(--soft);white-space:nowrap}
+:root{--qb:light-dark(#1f4bdc,#6b8dfa);--q0:light-dark(#e9eefc,#19213c);--q1:light-dark(#bccbf6,#263a7c);--q2:light-dark(#86a2ee,#3c5bc4);--q3:light-dark(#4c72e5,#7694fb);--q4:light-dark(#1a37a3,#c3d1ff)}
+.q-heat{display:grid;grid-template-columns:52px repeat(7,minmax(0,1fr));gap:2px;font-size:13px;color:var(--soft);margin-top:8px}.q-heat b{text-align:center;font-weight:600}.q-heat span{line-height:24px}.q-c{height:24px;border-radius:4px;background:var(--k)}.q-c:hover{outline:2px solid var(--ink)}
+.q-key{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--soft);margin-top:10px}.q-key i{width:22px;height:12px;border-radius:3px}
+.q-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin-top:14px}.q-h i{grid-column:1/-1;display:block;height:10px;border-radius:0 4px 4px 0;background:var(--qb)}
+.q-ch details{margin-top:12px}.q-ch summary{cursor:pointer;color:var(--bt);font-weight:600;padding:10px 0}.q-tw{overflow-x:auto}.q-tw table{border-collapse:collapse;font-size:14px}.q-tw td,.q-tw th{text-align:right;padding:6px 10px;border-top:1px solid var(--line);white-space:nowrap}.q-tw :is(td,th):first-child{text-align:left}
 .av{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px 12px;align-items:center;margin-top:12px}
 .av small{display:block;font-size:13px;font-weight:600}.av .busy{color:var(--bt)}
 .tl{position:relative;height:46px;border-radius:10px;overflow:hidden;background:var(--panel)}
@@ -134,7 +151,7 @@ button.li{width:100%;border-width:1px 0 0;border-radius:0;font-weight:400;text-a
 <main class="in">
 <p id="load" class="empty">Opening your club…</p>
 <section id="setup" hidden><div class="empty"><h2 style="color:var(--ink)">Set up your tables</h2><p style="margin:8px 0 16px">Add your own tables and hourly rates, or fill the app with sample data to see it working.</p><div class="row"><button class="go" data-d="settings">Add my tables</button><button id="sample">Try sample data</button></div></div></section>
-<section id="v-dashboard" hidden><div class="kp num" id="kp"></div><div><h2>Table availability</h2><div id="av"></div></div><div class="two"><div><h2>Next bookings</h2><div id="nx"></div></div><div><h2>Today's bills</h2><div id="tbills"></div></div></div></section>
+<section id="v-dashboard" hidden><div class="q-sb num" id="kp"></div><div><h2>Needs your attention</h2><div id="q-need"></div></div><div><div class="row sp"><h2>Your club right now</h2><span class="soft" id="q-free"></span></div><div class="q-room" id="q-room"></div></div><div><h2>Table availability</h2><div id="av"></div></div><div class="two"><div><h2>Next bookings</h2><div id="nx"></div></div><div><h2>Today's bills</h2><div id="tbills"></div></div></div><div><div class="row sp"><h2>How the club is doing</h2><div class="q-seg" id="q-seg"></div></div><div id="q-an"></div></div></section>
 <section id="v-console" hidden><div class="row sp"><h2>Tables</h2><span class="soft" id="cnt"></span></div><div class="tbs" id="tbs"></div></section>
 <section id="v-customers" hidden><div class="row sp"><h2>Customers</h2><button class="go" data-d="customer">Add customer</button></div><label>Search by name or phone<input id="q" type="search" autocomplete="off"></label><div id="cl"></div></section>
 <section id="v-bookings" hidden><div class="row sp"><h2>Bookings</h2><div class="row"><button data-d="link" data-id="book">Customer link</button><button class="go" data-d="booking">New booking</button></div></div><div id="bl"></div></section>
@@ -214,16 +231,13 @@ function draw(){
   if(!has)return;
   const ts=tabs(),free=ts.filter(t=>!t.session).length;
   if(v==='dashboard'){
-    const got=S.bills.filter(b=>isT(b.end)&&(b.method==='cash'||b.method==='upi')).reduce((a,b)=>a+b.amount,0)+S.payments.filter(p=>isT(p.at)).reduce((a,p)=>a+p.amount,0);
-    const onl=[...S.bookings,...S.entries].reduce((a,x)=>a+(x.pay&&isT(x.pay.at)?x.pay.amt:0)-(x.refund&&isT(x.refund.at)?x.refund.amt:0),0);
-    const owed=S.customers.reduce((a,c)=>a+Math.max(0,due(c.id)),0);
-    $('kp').innerHTML=[[free+' of '+ts.length,'tables free now'],[rs(got+onl),'collected today'+(onl?', '+rs(onl)+' of it online':'')],['<span id="run"></span>','running on tables'],[rs(owed),'udhaar to collect']].map(k=>`<div><b>${k[0]}</b>${k[1]}</div>`).join('');
+    drawOwner(ts,free,now);
     const a=new Date();a.setMinutes(0,0,0);const st=+a,W=8*HR,pc=x=>Math.min(100,Math.max(0,(x-st)/W*100));
     const seg=(x,y,n,c)=>pc(y)>pc(x)?`<span class="${c}" style="left:${pc(x)}%;width:${pc(y)-pc(x)}%" title="${e(n)}">${e(n)}</span>`:'';
     $('av').innerHTML='<p class="soft">Blue is playing now, yellow is booked, empty is free.</p><div class="av"><div></div><div class="hr">'+[0,2,4,6].map(h=>`<span style="left:${h*12.5}%">${new Date(st+h*HR).toLocaleTimeString('en-IN',{hour:'numeric'})}</span>`).join('')+'</div>'+ts.map(t=>{const s=t.session;return `<div><b>${e(t.name)}</b><small class="${s?'busy':'soft'}">${s?(s.stop?'To pay':'In use'):'Free'}</small></div><div class="tl">${[1,2,3,4,5,6,7].map(h=>`<i style="left:${h*12.5}%"></i>`).join('')}${S.bookings.filter(b=>b.tableId===t.id&&b.status==='booked').map(b=>seg(b.start,b.start+b.mins*MIN,b.name,'')).join('')}${s?seg(s.start,Math.max(now+10*MIN,s.plan?s.start+s.plan*MIN:0),s.name,'on'):''}</div>`}).join('')+'</div>';
     const nx=S.bookings.filter(b=>b.status==='booked'&&b.start+b.mins*MIN>now).sort((x,y)=>x.start-y.start).slice(0,5);
-    $('nx').innerHTML=nx.map(bookRow).join('')||none('No bookings coming up.');
-    $('tbills').innerHTML=S.bills.filter(b=>isT(b.end)).sort((x,y)=>y.end-x.end).map(billRow).join('')||none('No bills yet today.');
+    fill('nx',nx.map(bookRow).join('')||none('No bookings coming up.'));
+    fill('tbills',S.bills.filter(b=>isT(b.end)).sort((x,y)=>y.end-x.end).map(billRow).join('')||none('No bills yet today.'));
   }
   if(v==='console'){
     $('cnt').textContent=free+' free, '+(ts.length-free)+' in use';
@@ -244,6 +258,76 @@ function draw(){
   }
   tick();
 }
+/* change a part of the page only when it is different, so focus and open lists stay */
+const drawn={},fill=(i,h)=>{if(drawn[i]!==h){drawn[i]=h;$(i).innerHTML=h}};
+const dayAt=i=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);return +d};
+/* every rupee received or given back: when, how much, how */
+const flow=()=>[...S.bills.filter(b=>b.method==='cash'||b.method==='upi').map(b=>[b.end,b.amount,b.method]),...S.payments.map(p=>[p.at,p.amount,p.method]),...[...S.bookings,...S.entries].flatMap(x=>[...(x.pay?[[x.pay.at,x.pay.amt,'online']]:[]),...(x.refund?[[x.refund.at,-x.refund.amt,'online']]:[])])];
+const sumIn=(l,a,z,k)=>l.reduce((n,x)=>n+(x[0]>=a&&x[0]<z&&(!k||x[2]===k)?x[1]:0),0);
+/* the day the oldest unpaid udhaar was given; payments clear the oldest first */
+const oldDue=i=>{let p=S.payments.filter(x=>x.customerId===i).reduce((a,x)=>a+x.amount,0);for(const b of S.bills.filter(b=>b.customerId===i&&b.method==='udhaar').sort((a,b)=>a.end-b.end)){p-=b.amount;if(p<0)return b.end}return 0};
+let span=28;
+function drawOwner(ts,free,now){
+  const l=flow(),t0=dayAt(0),w0=dayAt(-7),end=dayAt(1),got=sumIn(l,t0,end),was=sumIn(l,w0,w0+now-t0),upi=sumIn(l,t0,end,'upi'),onl=sumIn(l,t0,end,'online'),wd=new Date().toLocaleDateString('en-IN',{weekday:'long'});
+  const given=S.bills.filter(b=>isT(b.end)&&b.method==='udhaar').reduce((a,b)=>a+b.amount,0),owed=S.customers.reduce((a,c)=>a+Math.max(0,due(c.id)),0);
+  fill('kp',`<div class="q-vs"><div>Today<b>${rs(got)}</b></div><i>vs</i><div>Last ${wd}<b>${rs(was)}</b></div></div><p>${!was&&!got?'No money received yet today.':!was?'Nothing was received by this time last '+wd+'.':got===was?'Level with last '+wd+' at this time.':rs(Math.abs(got-was))+(got>was?' ahead of last ':' behind last ')+wd+' at this time.'}</p><dl>${[['Cash',rs(got-upi-onl)],['UPI',rs(upi)],['Online',rs(onl)],['Udhaar given today',rs(given)],['Running on tables','<span id="run"></span>'],['Total udhaar to collect',rs(owed)]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`);
+  drawNeed(now);$('q-free').textContent=free+' of '+ts.length+' free';
+  fill('q-room',ts.map(t=>{const s=t.session,n=nextB(t.id),over=s&&!s.stop&&s.plan&&played(s)>s.plan*MIN,i=`data-id="${e(t.id)}"`;
+    return `<button class="q-t${s?' on':''}" data-d="${!s?'start':s.stop?'settle':'room'}" ${i}><div class="q-cl">${miniTable(s?s.id:'')}${s?`<b class="num" data-clock="${e(t.id)}"></b>`:''}</div>${s?.plan?`<div class="q-bar"><i style="width:${Math.min(100,Math.round(played(s)/s.plan/MIN*100))}%"></i></div>`:''}<h3>${e(t.name)}${!s?'<span class="soft">Free</span>':s.stop?'<span class="q-w">To pay</span>':over?'<span class="q-w">Time over</span>':s.pausedAt?'<span class="q-w">Paused</span>':`<span class="num" data-amt="${e(t.id)}"></span>`}</h3><p>${s?e(s.name):rs(t.rate)+' an hour. Tap to start'}</p>${s?.plan&&!s.stop?`<p data-up="${e(t.id)}"></p>`:''}${n?`<p class="soft">Next: ${e(n.name)}, ${isT(n.start)?'':dl(n.start)+' '}${tm(n.start)}</p>`:''}</button>`}).join(''));
+  fill('q-seg',[[7,'7 days'],[28,'28 days']].map(([k,t])=>`<button data-span="${k}" aria-pressed="${k===span}">${t}</button>`).join(''));
+  drawTrends(l,ts)}
+/* a small table from above: racked when free, balls spread when someone is playing */
+function miniTable(id){
+  let h=7;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;const rnd=()=>(h=(h*1664525+1013904223)>>>0)/2**32,L=[];
+  if(id){for(const k of ['white','red','red','red','red','red','yellow','green','blue','pink','black'])for(let i=0;i<40;i++){const x=22+rnd()*156,y=20+rnd()*72;if((x>38&&x<162&&y>32&&y<80)||L.some(o=>Math.hypot(o[1]-x,o[2]-y)<11))continue;L.push([k,x,y]);break}}
+  else{for(let i=0;i<4;i++)for(let j=0;j<=i;j++)L.push(['red',134+i*8.4,56+(j-i/2)*9.4]);L.push(['black',177,56],['pink',124,56],['blue',100,56],['brown',54,56],['green',54,40],['yellow',54,72],['white',44,64])}
+  return '<svg viewBox="0 0 200 112" aria-hidden="true"><rect class="q-rail" width="200" height="112" rx="12"/><rect class="q-cloth" x="10" y="10" width="180" height="92" rx="3"/><path d="M54 10v92M54 40a16 16 0 0 0 0 32" fill="none" stroke="#fff" stroke-opacity=".35"/>'+(id?'<ellipse cx="100" cy="56" rx="78" ry="40" fill="#fff" opacity=".1"/><ellipse cx="100" cy="56" rx="52" ry="26" fill="#fff" opacity=".1"/>':'')+[[12,12],[100,9],[188,12],[12,100],[100,103],[188,100]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6.5" fill="#050817"/>`).join('')+L.map(([k,x,y])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.4" fill="${BALL[k]}"/><circle cx="${(x-1.4).toFixed(1)}" cy="${(y-1.5).toFixed(1)}" r="1" fill="#fff"/>`).join('')+'</svg>'}
+/* what needs doing now, most urgent first */
+function drawNeed(now){
+  const L=[],add=(c,b,t,k,a,i)=>L.push(`<div class="li"><span class="q-dot" style="--c:${BALL[c]}"></span><div><b>${e(b)}</b><small>${e(t)}</small></div><button ${k}="${a}" data-id="${e(i)}">${{stop:'Stop game',settle:'Take payment',pause:'Continue',booking:'Open',person:'Open',tdraw:'Make chart'}[a]}</button></div>`);
+  for(const t of tabs()){const s=t.session;if(!s)continue;
+    if(s.stop)add('red',t.name+' has not paid',s.name+' owes '+rs(Math.max(0,cost(s)-(s.prepaid||0)))+', stopped at '+tm(s.stop),'data-d','settle',t.id);
+    else if(s.plan&&played(s)>=(s.plan+1)*MIN)add('red',t.name+': time is over',s.name+' is '+dur(played(s)-s.plan*MIN)+' over the booked time','data-a','stop',t.id);
+    else if(s.pausedAt&&now-s.pausedAt>=10*MIN)add('yellow',t.name+' is still paused',s.name+', paused for '+dur(now-s.pausedAt),'data-a','pause',t.id)}
+  for(const b of S.bookings.filter(b=>b.status==='booked'&&b.start<now+30*MIN&&b.start+b.mins*MIN>now).sort((a,b)=>a.start-b.start)){const t=T(b.tableId);if(!t)continue;const late=Math.floor((now-b.start)/MIN);
+    if(late>=10)add('red',b.name+' has not come yet',t.name+', booked for '+tm(b.start)+', '+dur(late*MIN)+' late','data-d','booking',b.id);
+    else add(t.session?'red':'yellow',b.name+(late>=0?' is due now':' comes in '+dur(-late*MIN)),t.name+' at '+tm(b.start)+(t.session?', but '+t.session.name+' is still playing there':', the table is free'),'data-d','booking',b.id)}
+  for(const t of S.tournaments)if(!t.rounds&&t.status!=='cancelled'&&t.date>now-HR*6&&t.date<now+864e5&&EN(t.id).length>1)add('blue',t.name+' has no match chart yet','Starts '+dl(t.date).toLowerCase()+', '+tm(t.date)+' with '+EN(t.id).length+' entries','data-d','tdraw',t.id);
+  for(const [c,d,o] of S.customers.map(c=>[c,due(c.id),oldDue(c.id)]).filter(x=>x[1]>0&&x[2]&&now-x[2]>=7*864e5).sort((a,b)=>a[2]-b[2]).slice(0,5))add('brown',c.name+' owes '+rs(d),'Udhaar unpaid for '+Math.floor((now-o)/864e5)+' days','data-d','person',c.id);
+  fill('q-need',L.join('')||'<p class="q-ok"><span class="q-dot" style="--c:#12834a"></span>All clear. Nothing needs you right now.</p>')}
+/* charts: full days only, up to yesterday */
+function drawTrends(l,ts){
+  const N=span,from=dayAt(-N),to=dayAt(0),bl=S.bills.filter(b=>real(b)&&b.end>=from&&b.start<to),first=Math.min(...S.bills.filter(real).map(b=>b.start),...l.map(x=>x[0])),smp=S.tables.some(t=>t.sample)&&!S.bills.some(b=>b.id.startsWith('s-h'));
+  const addBtn=smp?'<p style="margin-top:12px"><button id="q-add">Add sample history to see the charts</button></p>':'';
+  if(!(first<to))return fill('q-an',none('The charts start after your first full day.')+addBtn);
+  const days=[...Array(N)].map((_,i)=>[dayAt(i-N),sumIn(l,dayAt(i-N),dayAt(i-N+1))]),sum=days.reduce((a,d)=>a+d[1],0),prev=first<dayAt(1-2*N)?sumIn(l,dayAt(-2*N),from):0,ch=prev>0?Math.round((sum-prev)/prev*100):null;
+  const mx=Math.max(100,...days.map(d=>d[1])),q=10**Math.floor(Math.log10(mx)),top=[1,2,4,6,8,10].find(k=>k*q>=mx)*q,sd=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'}),wk=t=>new Date(t).toLocaleDateString('en-IN',{weekday:'short'});
+  const c1=`<div class="q-ch"><h3>Money received each day</h3><div class="q-big num">${rs(sum)}</div><p class="q-out soft" data-was>${ch===null?'In the last '+N+' full days.':'In the last '+N+' full days, '+(ch?Math.abs(ch)+'% '+(ch>0?'more':'less')+' than':'the same as')+' the '+N+' days before.'}</p><div class="q-days"><hr data-v="${rs(top)}" style="top:0"><hr data-v="${rs(top/2)}" style="top:50%">${days.map((d,i)=>`<div class="q-d" data-tip="${wk(d[0])}, ${sd(d[0])}: ${rs(d[1])} received"><i style="height:${Math.max(0,d[1])/top*100}%"></i>${N===7?`<span>${wk(d[0])}</span>`:i%7===3?`<span>${sd(d[0])}</span>`:''}</div>`).join('')}</div><details><summary>See as a list</summary><div class="q-tw"><table><tr><th>Day</th><th>Received</th></tr>${days.map(d=>`<tr><td>${wk(d[0])}, ${sd(d[0])}</td><td>${rs(d[1])}</td></tr>`).join('')}</table></div></details></div>`;
+  /* how full each hour was, as a share of all tables */
+  const c=club(),hrs=[...Array(c.close-c.open)].map((_,i)=>c.open+i),use={},nd=Array(7).fill(0),base=t=>{const d=new Date(t);if(c.close>24&&d.getHours()<c.close-24)d.setDate(d.getDate()-1);d.setHours(0,0,0,0);return d},hour=(d,h)=>{const x=new Date(d);x.setHours(h);return +x};
+  for(const d of days)if(d[0]>=+base(first))nd[new Date(d[0]).getDay()]++;
+  for(const b of bl){const d=base(b.start);if(+d<from||+d>=to)continue;for(const h of hrs){const o=Math.min(b.end,hour(d,h+1))-Math.max(b.start,hour(d,h));if(o>0){const k=d.getDay()+'|'+h;use[k]=(use[k]||0)+o}}}
+  const pct=(w,h)=>nd[w]?Math.min(100,Math.round((use[w+'|'+h]||0)/(nd[w]*ts.length*HR)*100)):null,hn=h=>(h%12||12)+(h%24<12?' am':' pm'),wn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],wl=['Sundays','Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays'],or=[1,2,3,4,5,6,0],step=p=>p===null?'transparent':'var(--q'+(p<10?0:p<30?1:p<50?2:p<75?3:4)+')';
+  let best=null,low=null;for(const w of or)for(const h of hrs){const p=pct(w,h);if(p!==null&&(!best||p>best[0]))best=[p,w,h]}
+  const wkd=[1,2,3,4,5].filter(w=>nd[w]);if(wkd.length===5)for(let i=0;i+3<=hrs.length;i++){const p=Math.round(wkd.flatMap(w=>[0,1,2].map(k=>pct(w,hrs[i+k]))).reduce((a,x)=>a+x,0)/15);if(!low||p<low[0])low=[p,hrs[i]]}
+  const c2=`<div class="q-ch"><h3>Busy and quiet hours</h3><p class="q-out soft" data-was>${best?.[0]?`Busiest: ${wl[best[1]]} at ${hn(best[2])}, ${best[0]}% full. `:''}${low&&low[0]<50?`Quietest: Monday to Friday, ${hn(low[1])} to ${hn(low[1]+3)}, ${low[0]}% full. A good time for a happy hour.`:''}</p><div class="q-heat"><span></span>${or.map(w=>`<b>${wn[w]}</b>`).join('')}${hrs.map(h=>`<span>${hn(h)}</span>`+or.map(w=>{const p=pct(w,h);return `<div class="q-c" style="--k:${step(p)}" data-tip="${wl[w]}, ${hn(h)} to ${hn(h+1)}: ${p===null?'no data yet':p+'% of tables in use'}"></div>`}).join('')).join('')}</div><div class="q-key">Empty${[0,1,2,3,4].map(k=>`<i style="background:var(--q${k})"></i>`).join('')}Full</div><details><summary>See as numbers</summary><div class="q-tw"><table><tr><th>% full</th>${or.map(w=>`<th>${wn[w]}</th>`).join('')}</tr>${hrs.map(h=>`<tr><td>${hn(h)}</td>${or.map(w=>`<td>${pct(w,h)??'-'}</td>`).join('')}</tr>`).join('')}</table></div></details></div>`;
+  const by=(k,f)=>bl.filter(b=>b.end<to&&b.start>=from&&k(b)).reduce((m,b)=>{const i=k(b),o=m.get(i)||{n:0,v:0,ms:0};o.n++;o.v+=total(b);o.ms+=b.ms;return m.set(i,o)},new Map()),bars=(h,L,z)=>{const m=Math.max(1,...L.map(x=>x[1]));return `<div class="q-ch"><h3>${h}</h3>${L.map(([n,v,t])=>`<div class="q-h"><span><b>${e(n)}</b> <span class="soft">${t}</span></span><b class="num">${rs(v)}</b><i style="width:${Math.max(0,v)/m*100}%"></i></div>`).join('')||none(z)}</div>`};
+  const bt=by(b=>b.tableId),tl=ts.map(t=>{const o=bt.get(t.id)||{v:0,ms:0};return[t.name,o.v,Math.round(o.ms/HR)+' hours played']}).sort((a,b)=>b[1]-a[1]);
+  const kinds=[['Cash','cash'],['UPI','upi'],['Online','online']].map(([n,k])=>[n,sumIn(l,from,to,k)]),ks=kinds.reduce((a,x)=>a+x[1],0),pay=kinds.map(([n,v])=>[n,v,ks>0?Math.round(v/ks*100)+'%':'']);
+  const bc=[...by(b=>b.customerId)].filter(([i])=>C(i)).sort((a,b)=>b[1].v-a[1].v).slice(0,5),seen={};for(const b of S.bills)if(b.customerId&&real(b)){const o=seen[b.customerId]||=[0,0];o[0]++;o[1]=Math.max(o[1],b.end)}
+  const gone=S.customers.filter(c=>seen[c.id]?.[0]>1&&Date.now()-seen[c.id][1]>21*864e5&&!S.tables.some(t=>t.session?.customerId===c.id)).sort((a,b)=>seen[b.id][0]-seen[a.id][0]).slice(0,5),row=(c,t,x)=>`<div class="li"><div><b>${e(c.name)}</b><small>${t}</small></div>${x}<button data-d="person" data-id="${e(c.id)}">Open</button></div>`;
+  fill('q-an',addBtn+`<div class="two">${c1}${c2}${bars('Which table earns most',tl,'')}${bars('How people pay',pay,'')}<div class="q-ch"><h3>Best customers</h3>${bc.map(([i,o])=>row(C(i),rs(o.v)+' spent, '+o.n+(o.n===1?' game':' games'),'')).join('')||none('No games with a customer name in these days.')}</div><div class="q-ch"><h3>Not seen for 3 weeks</h3>${gone.map(c=>row(c,'Last came '+dl(seen[c.id][1])+', '+seen[c.id][0]+' games before',wa(c.phone,`Hello ${c.name}, we have not seen you at ${club().name} for a while. Come and play soon!`))).join('')||none('All your regular customers came recently.')}</div></div>`)}
+/* made-up games for the last 8 weeks, only for the demo */
+async function history(){
+  let h=20260;const rnd=()=>(h=(h*1664525+1013904223)>>>0)/2**32,o={sample:true},cs=['Rahul','Imran','Sagar','Akash','Dev','Farhan','Kunal','Nitin','Omkar','Vikram'].map((name,i)=>({id:'s-c'+i,name,phone:'',at:dayAt(-56),...o})),B=[],K=[],c=club(),shut=Math.min(24,c.close);let n=0;
+  for(let d=-56;d<0;d++)for(const [ti,t] of tabs().entries()){const D=new Date(dayAt(d)),w=D.getDay(),wend=w===0||w===6;let x=c.open;
+    while(x<shut-.5){const p=(x<13?.05:x<16?.09:x<18?.18:x<22?.36:.16)*(wend?1.7:w===5?1.3:.85)*(1.15-ti*.1)*(1+(d+56)*.003);if(rnd()>p){x+=.5;continue}
+      const m=Math.min([30,60,60,90,120][rnd()*5|0],(shut-x)*60),st=+D+x*HR,z=rnd(),id='s-h'+n++;let k=rnd()*(d<-25?10:9)|0;const cu=rnd()<.6?cs[k]:null,am=Math.round(m*t.rate/60),bill={id,table:t.name,tableId:t.id,start:st,end:st+m*MIN,ms:m*MIN,rate:t.rate,name:cu?.name||'Walk-in',customerId:cu?.id||null,amount:am,discount:0,method:z<.42?'cash':'upi',...o};
+      if(z>.8){Object.assign(bill,{amount:0,prepaid:am,method:'online'});K.push({id:id+'b',name:bill.name,phone:'',tableId:t.id,start:st,mins:m,status:'played',online:true,pay:{amt:am,by:'upi',at:st-2*HR,ref:'DEMO-SAMPLE',demo:true},...o})}
+      B.push(bill);x+=m/60}}
+  const u=B.findLast(b=>b.end<Date.now()-11*864e5&&b.method==='cash');if(u)Object.assign(u,{method:'udhaar',customerId:'s-c4',name:'Dev'});
+  const add={customers:cs.filter(x=>!C(x.id)),bookings:K,bills:B};if(db){for(const k in add)for(const x of add[k])await put(k,x)}else{sync();for(const k in add)S[k].push(...add[k]);save();draw()}}
+document.addEventListener('pointerover',ev=>{const c=ev.target.closest?.('[data-tip]');for(const x of document.querySelectorAll('.q-out')){x.dataset.was||=x.textContent;const t=c&&x.parentNode.contains(c)?c.dataset.tip:x.dataset.was;if(x.textContent!==t)x.textContent=t}});
 function drawC(){
   const q=$('q').value.trim().toLowerCase(),l=S.customers.filter(c=>(c.name+' '+(c.phone||'')).toLowerCase().includes(q)).map(c=>({c,d:due(c.id),n:S.bills.filter(b=>b.customerId===c.id&&real(b)).length})).sort((a,b)=>b.d-a.d||a.c.name.localeCompare(b.c.name));
   $('cl').innerHTML=l.map(({c,d,n})=>`<button class="li" data-d="person" data-id="${e(c.id)}"><div><b>${e(c.name)}</b><small>${e(c.phone||'No phone')} · ${n} visit${n===1?'':'s'}</small></div>${d>0?`<span class="due num">${rs(d)} due</span>`:'<span class="soft">No dues</span>'}</button>`).join('')||none(q?'No customer matches that search.':'No customers yet. They are added when you start a table with a name.');
@@ -604,6 +688,7 @@ const D={
  match:q=>{const [i,k,j]=q.split('|'),t=TR(i),m=t?.rounds?.[k]?.m[j];if(!m?.a||!m.b)return;return `<h2>${rname(+k,t.rounds.length)}</h2><p class="soft">Enter frames won if you want them on the chart, then tap the winner.</p><div class="g2"><label>${e(nm(m.a))}<input id="d-sa" name="sa" type="number" inputmode="numeric" min="0" value="${m.sa??''}"></label><label>${e(nm(m.b))}<input id="d-sb" name="sb" type="number" inputmode="numeric" min="0" value="${m.sb??''}"></label></div><p id="err" role="alert"></p><button class="go" value="a">${e(nm(m.a))} won</button><button class="go" value="b">${e(nm(m.b))} won</button>${m.w?'<button value="clear">Clear this result</button>':''}<button type="button" data-x>Close</button>`},
  start:i=>{const t=T(i);const w=booked(i);return t&&`<h2>Start ${e(t.name)}</h2><p id="bkd" role="status"${w?'':' hidden'}>${e(w)}</p>${custIn()}<label>Phone, for a new customer<input id="d-ph" name="phone" type="tel" inputmode="tel"></label><div class="g2"><label>Logged in<select id="d-ago" name="ago">${opt([[0,'Now'],[5,'5 min ago'],[10,'10 min ago'],[15,'15 min ago'],[30,'30 min ago']],0)}</select></label><label>Play for<select id="d-plan" name="plan">${opt([[0,'Open time'],...LEN],0)}</select></label></div>${foot('Start timer')}`},
  settle:i=>{const t=T(i),s=t?.session;if(!s)return;const c=C(s.customerId);return `<h2>${e(t.name)} bill</h2><div><div class="tot num" id="tot">${rs(Math.max(0,cost(s)-(s.prepaid||0)))}</div>${s.prepaid?`<p><b>${cost(s)>s.prepaid?'To collect now.':'Nothing to collect.'}</b> Game ${rs(cost(s))}, already paid online ${rs(s.prepaid)}.</p>`:''}<p class="soft">In ${tm(s.start)}, out ${tm(s.stop)} · played ${dur(played(s))} at ${rs(s.rate)} an hour</p></div>${custIn(c?cname(c):'')}<label${s.prepaid>=cost(s)?' hidden':''}>Discount in ₹<input id="d-disc" name="disc" type="number" inputmode="numeric" min="0" value="0"></label><p id="err" role="alert"></p>${s.prepaid>=cost(s)?'<button class="go" value="online">Finish</button>':''}<div class="pay"${s.prepaid>=cost(s)?' hidden':''}><button class="go" value="cash">Cash</button><button class="go" value="upi">UPI</button><button value="udhaar">Udhaar</button></div><button type="button" data-x>Close</button>`},
+ room:i=>{const t=T(i),s=t?.session;if(!s)return;return `<h2>${e(t.name)}</h2><div><div class="tot num" data-clock="${e(i)}">${clock(played(s))}</div><p style="margin-top:8px">${e(s.name)} · in ${tm(s.start)}${s.pausedAt?' · paused':''}${s.prepaid?' · '+rs(s.prepaid)+' paid online':''}</p></div><div class="row sp"><b class="num" style="font-size:22px" data-amt="${e(i)}">${rs(cost(s))}</b><span data-up="${e(i)}"></span></div><div class="pay"><button type="button" class="go" data-a="stop" data-id="${e(i)}">Stop</button><button type="button" data-a="pause" data-id="${e(i)}">${s.pausedAt?'Continue':'Pause'}</button><button type="button" data-d="more" data-id="${e(i)}">More</button></div><button type="button" data-x>Close</button>`},
  more:i=>{const t=T(i);if(!t?.session)return;const fr=tabs().filter(x=>!x.session);return `<h2>${e(t.name)}</h2>${t.session.plan?`<div><h3>Extend time</h3><p class="soft">Booked for ${dur(t.session.plan*MIN)}. The timer keeps running even after this.</p><div class="g2" style="margin-top:8px"><button value="ext30">Add 30 min</button><button value="ext60">Add 1 hour</button></div></div>`:'<p class="soft">Open time: the timer runs until you press Stop.</p>'}${fr.length?`<label>Move this game to<select id="d-to" name="to">${opt(fr.map(x=>[x.id,x.name]))}</select></label><p class="soft">The rate stays ${rs(t.session.rate)} an hour.</p>`:'<p>No free table to move to.</p>'}${foot(fr.length?'Move game':'','<button value="cancel" data-sure="'+(t.session.prepaid?'Tap again: '+rs(t.session.prepaid)+' goes back':'Tap again to cancel')+'">Cancel game</button>')}`},
  bill:i=>{const b=S.bills.find(x=>x.id===i);if(!b)return;return `<h2>Bill for ${e(b.name)}</h2><div><div class="tot num">${rs(total(b))}</div><p class="soft">${e(b.table)}, ${dl(b.end)} · in ${tm(b.start)}, out ${tm(b.end)} · played ${dur(b.ms)}${b.discount?' · discount '+rs(b.discount):''}${b.prepaid?' · '+rs(b.prepaid)+' paid online':''}</p></div><label>${b.prepaid&&b.method!=='online'?'The other '+rs(b.amount)+' paid by':'Paid by'}<select id="d-m" name="m">${opt(Object.entries(ML).filter(([k])=>b.method==='online'?k==='online':k!=='online'&&(k!=='udhaar'||b.customerId)),b.method)}</select></label>${foot('Save',wa(C(b.customerId)?.phone,`${club().name}: ${b.table}, ${tm(b.start)} to ${tm(b.end)}, total ${rs(total(b))}. Thank you!`))}`},
  customer:i=>{const c=C(i)||{};return `<h2>${i?'Edit':'Add'} customer</h2><label>Name<input id="d-n" name="name" value="${e(c.name)}"></label><label>Phone<input id="d-ph" name="phone" type="tel" inputmode="tel" value="${e(c.phone)}"></label>${foot('Save')}`},
@@ -678,7 +763,7 @@ const A={
   const x=S.bookings.find(b=>b.id!==i&&b.tableId===v.table&&b.status==='booked'&&b.start<st+m*MIN&&st<b.start+b.mins*MIN);if(x)bad(`${T(v.table)?.name} is booked for ${x.name}, ${tm(x.start)} to ${tm(x.start+x.mins*MIN)}.`);
   await put('bookings',{...old,id:i||uid(),name:n,phone:p,tableId:v.table,start:st,mins:m,status:'booked'});say('Booking saved')},
  async settings(v,a){
-  if(a==='wipe'){for(const c of COL)for(const x of [...S[c]])await del(c,x.id);return say('All data cleared')}
+  if(a==='wipe'){if(!db){for(const c of COL)S[c]=[];save();draw();return say('All data cleared')}for(const c of COL)for(const x of [...S[c]])await del(c,x.id);return say('All data cleared')}
   const l=[...document.querySelectorAll('#trs .tr')].map((r,k)=>({id:r.dataset.t,name:r.querySelector('.tn').value.trim(),rate:+r.querySelector('.tp').value,order:k}));
   if(!l.length)bad('Add at least one table.');if(l.some(t=>!t.name||!(t.rate>0)))bad('Give every table a name and a rate.');
   const gone=S.tables.filter(t=>cur.tables.includes(t.id)&&!l.some(x=>x.id===t.id));const g=gone.find(t=>t.session);if(g)bad(g.name+' has a game running. Finish it before removing.');
@@ -698,12 +783,12 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('button')
   if(b.dataset.d)return open(b.dataset.d,b.dataset.id);if('x' in b.dataset)return close();
   if('rm' in b.dataset)return b.closest('.tr').remove();
   if(b.id==='addt')return $('trs').insertAdjacentHTML('beforeend',trow({id:uid(),name:'Table '+($('trs').children.length+1),rate:$('trs').lastElementChild?.querySelector('.tp').value||''}));
-  if(b.id==='sample')return act(sample);
+  if(b.id==='sample')return act(sample);if(b.id==='q-add')return act(history);if(b.dataset.span){span=+b.dataset.span;return draw()}
   const a=b.dataset.a,t=T(b.dataset.id);if(!a)return;if(fresh)return say('Updated from another tab. Please tap again.');if(!t?.session)return;const s={...t.session},n=Date.now();
   if(a==='pause'){if(s.pausedAt){s.paused+=n-s.pausedAt;s.pausedAt=null}else s.pausedAt=n}
   if(a==='stop'){if(s.pausedAt){s.paused+=n-s.pausedAt;s.pausedAt=null}s.stop=n}
   if(a==='resume'){s.paused+=n-s.stop;s.stop=null}
-  if(await act(()=>put('tables',{...t,session:s}))&&a==='stop')open('settle',t.id)});
+  if(await act(()=>put('tables',{...t,session:s}))){if(a==='stop')open('settle',t.id);else if(cur?.k==='room')close()}});
 $('theme').addEventListener('click',()=>say({auto:'Auto: white in the day, dark at night',light:'Always white on this device',dark:'Always dark on this device'}[nextTheme()]));
 $('q').addEventListener('input',drawC);addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
 async function sample(){
@@ -721,6 +806,7 @@ async function sample(){
   await put('tournaments',{id:'s-n0',name:'Sunday Snooker Cup',date:+sun,type:'single',size:1,max:16,fee:200,prize:'₹3,000 and trophy',note:'Best of 5 frames.',status:'open',rounds:null,at:n,...o});
   await put('tournaments',{id:'s-n1',name:'Club Knockout',date:+h,type:'single',size:1,max:8,fee:100,prize:'₹1,000',note:'Best of 5 frames.',status:'open',rounds:moveUp(R),at:n,...o});
   for(const [i,[name,rate,session]] of tb.entries())await put('tables',{id:'s-t'+i,name,rate,order:i,session,...o});
+  await history();
 }
 /* keep place across page updates */
 const hot=window.claude?.hot;let back=hot?.data;
